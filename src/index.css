@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-cream: #FAF6F0;
+  --color-oat: #F2EADF;
+  --color-espresso: #1C130E;
+  --color-cocoa: #291B14;
+  --color-roast: #3D291E;
+  --color-ink: #1F140E;
+  --color-taupe: #634F43;
+  --color-caramel: #B86B2B;
+  --color-amber-accent: #D96B27;
+  --color-hairline: #E2D5C5;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FAF6F0;
+    color: #1F140E;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid #D96B27;
+  outline-offset: 3px;
+}
+
+/* Native dialog modal backdrop */
+dialog.editorial-dialog::backdrop {
+  background: rgba(20, 12, 8, 0.78);
+  backdrop-filter: blur(4px);
+}
+
+dialog.editorial-dialog[open] {
+  animation: dialog-fade-in 0.22s ease-out;
+}
+
+@keyframes dialog-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
